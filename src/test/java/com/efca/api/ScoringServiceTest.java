@@ -71,11 +71,11 @@ class ScoringServiceTest {
 
     @ParameterizedTest
     @CsvSource({
-        "HEDONICO, Hedônico, 10",
-        "HIPERFAGICO, Hiperfágico, 20",
-        "EMOCIONAL, Emocional, 15",
-        "COMPULSIVO, Compulsivo, 15",
-        "DESORGANIZADO, Desorganizado, 20"
+        "HEDONICO, Hedônico, 20",
+        "HIPERFAGICO, Hiperfágico, 15",
+        "EMOCIONAL, Emocional, 20",
+        "COMPULSIVO, Compulsivo, 10",
+        "DESORGANIZADO, Desorganizado, 15"
     })
     void maxPossibleAndLabelMatchTheInstrument(String code, String label, int maxPossible) {
         DomainScoreDTO d = domain(score(allAnswered(3)), code);
@@ -91,8 +91,8 @@ class ScoringServiceTest {
 
         DomainScoreDTO d = domain(score(answers), "DESORGANIZADO");
 
-        assertEquals(10, d.sum());
-        assertEquals(2.5, d.average());
+        assertEquals(7, d.sum());
+        assertEquals(2.3, d.average());
     }
 
     @Test
@@ -102,8 +102,8 @@ class ScoringServiceTest {
 
         DomainScoreDTO d = domain(score(answers), "DESORGANIZADO");
 
-        assertEquals(14, d.sum());
-        assertEquals(3.5, d.average());
+        assertEquals(11, d.sum());
+        assertEquals(3.7, d.average());
     }
 
     @Test
@@ -141,11 +141,11 @@ class ScoringServiceTest {
     @Test
     void averageIsRoundedToOneDecimalPlace() {
         Map<String, Integer> answers = allAnswered(1);
-        answers.put("q14", 2);
+        answers.put("q6", 2);
 
         DomainScoreDTO d = domain(score(answers), "HIPERFAGICO");
 
-        assertEquals(5, d.sum());
+        assertEquals(4, d.sum());
         assertEquals(1.3, d.average());
     }
 

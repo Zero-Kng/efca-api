@@ -34,14 +34,29 @@ class QuestionBankTest {
 
     @ParameterizedTest
     @CsvSource({
-        "HEDONICO, 2",
-        "HIPERFAGICO, 4",
-        "EMOCIONAL, 3",
-        "COMPULSIVO, 3",
-        "DESORGANIZADO, 4"
+        "HEDONICO, 4",
+        "HIPERFAGICO, 3",
+        "EMOCIONAL, 4",
+        "COMPULSIVO, 2",
+        "DESORGANIZADO, 3"
     })
     void itemsPerDomainMatchTheInstrument(Domain domain, long expected) {
         assertEquals(expected, bank.all().stream().filter(q -> q.domain() == domain).count());
+    }
+
+    /** Divisão publicada: Anger et al. 2022 (Figura 1) e validação brasileira de 2025 (Tabela 3). */
+    @ParameterizedTest
+    @CsvSource({
+        "DESORGANIZADO, q9 q11 q16",
+        "HEDONICO, q5 q8 q12 q14",
+        "COMPULSIVO, q13 q15",
+        "EMOCIONAL, q2 q4 q7 q10",
+        "HIPERFAGICO, q1 q3 q6"
+    })
+    void eachDomainHasThePublishedItems(Domain domain, String ids) {
+        List<String> actual = bank.all().stream().filter(q -> q.domain() == domain).map(Question::id).toList();
+
+        assertEquals(List.of(ids.split(" ")), actual);
     }
 
     @Test

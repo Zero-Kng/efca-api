@@ -21,17 +21,19 @@ A instância roda no plano gratuito do Render, que hiberna o serviço após um p
 
 ## Como funciona a pontuação
 
-O respondente atribui a cada item uma nota de 1 a 5 em escala Likert, onde 1 é discordo totalmente e 5 é concordo totalmente. Os 16 itens se distribuem assim:
+O respondente atribui a cada item uma nota de 1 a 5 em escala Likert, onde 1 é nunca e 5 é sempre. Os 16 itens se distribuem assim:
 
 | Domínio | Código | Itens | Pontuação máxima |
 |---|---|---|---|
-| Hedônico | `HEDONICO` | 2 | 10 |
-| Hiperfágico | `HIPERFAGICO` | 4 | 20 |
-| Emocional | `EMOCIONAL` | 3 | 15 |
-| Compulsivo | `COMPULSIVO` | 3 | 15 |
-| Desorganizado | `DESORGANIZADO` | 4 | 20 |
+| Hedônico | `HEDONICO` | 4 (`q5`, `q8`, `q12`, `q14`) | 20 |
+| Hiperfágico | `HIPERFAGICO` | 3 (`q1`, `q3`, `q6`) | 15 |
+| Emocional | `EMOCIONAL` | 4 (`q2`, `q4`, `q7`, `q10`) | 20 |
+| Compulsivo | `COMPULSIVO` | 2 (`q13`, `q15`) | 10 |
+| Desorganizado | `DESORGANIZADO` | 3 (`q9`, `q11`, `q16`) | 15 |
 
-**Itens reversos.** O item `q9` é pontuado de forma invertida, porque a afirmação é redigida no sentido oposto ao do domínio que mede: concordar com ela indica comportamento mais organizado, não menos. Para esses itens a API aplica `valor_efetivo = 6 - valor_informado`, de modo que 1 vira 5 e 5 vira 1. O respondente não precisa saber disso, e o front-end também não: a inversão acontece no servidor.
+A divisão segue a análise fatorial publicada: Anger VE, Formoso J, Katz MT, *Nutr Hosp* 2022;39(2):405-410 (doi:10.20960/nh.03849, Figura 1), a mesma da [validação brasileira de 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12483165/) (Tabela 3).
+
+**Itens reversos.** O item `q9` é pontuado de forma invertida, porque a afirmação é redigida no sentido oposto ao do domínio que mede: responder que acontece com frequência indica comportamento mais organizado, não menos. Para esses itens a API aplica `valor_efetivo = 6 - valor_informado`, de modo que 1 vira 5 e 5 vira 1. O respondente não precisa saber disso, e o front-end também não: a inversão acontece no servidor.
 
 **Métricas devolvidas.** Para cada domínio a API retorna a soma dos valores efetivos, a pontuação máxima possível daquele domínio e a média por item arredondada a uma casa decimal. As somas não são comparáveis entre domínios, porque o número de itens varia de 2 a 4. Para comparar domínios entre si, use a média.
 
@@ -77,9 +79,9 @@ Resposta:
     {
       "domain": "HEDONICO",
       "domainLabel": "Hedônico",
-      "sum": 8,
-      "maxPossible": 10,
-      "average": 4.0
+      "sum": 14,
+      "maxPossible": 20,
+      "average": 3.5
     }
   ]
 }
